@@ -24,17 +24,17 @@ Media fixtures must be local. Root-relative media paths, `srcset`, and static CS
 
 Review changed layout-sensitive behavior at the relevant named viewports: Compact (430 × 932), Medium (744 × 1133), Extended (1024 × 1366), and Large (1512 × 982). Large is the initial selection with rotation off. Check relevant semantics, accessible names, keyboard/focus behavior, system/light/dark themes, and reduced motion. Record material findings with the change.
 
-Run commands from the repository root:
+For Storybook or component code changes, run `npm run check`, `npm run build`, and `npm run verify:storybook` from the repository root. The verification command includes a fresh Storybook build. Use `npm run build-storybook` on its own when you need the standalone static output.
 
 | Command | Purpose |
 |---|---|
 | `npm run storybook` | Open the development environment on port 6006 |
 | `npm run check:storybook` | Check source/configuration contracts and run focused Svelte type checking |
 | `npm run test:storybook-checks` | Run isolated validator and type fixtures |
-| `npm run build-storybook` | Build static Storybook; required for Storybook/component-doc changes |
+| `npm run build-storybook` | Write the standalone static site to `storybook-static/` |
 | `npm run verify:storybook` | Run source/type checks and fixtures, build once in a temporary directory, and validate that build's index |
 
-Follow [component validation requirements](../src/components/README.md) for component changes, including Astro/site checks and rich-text checks where applicable. Storybook quality verification is separate from deployment; deployment builds Storybook with the site and copies it under `dist/storybook`.
+Run `npm run check:rich-text` for changes to prose rendering, links, or rich-text styles, and `npm run test:tokens` for changes to token definitions, reconciliation, or styles that use tokens. Deployment builds Storybook with the site and copies it under `dist/storybook`.
 
 The [source checker](../scripts/storybook-checks/source-checks.mjs) is deliberately bounded. Use statically resolvable metadata, args, controls, and top-level immutable constants. Dynamic keys/spreads, unresolved or mutable bindings, and unsupported prop-type syntax produce diagnostics, even when some members can be recovered. Prop discovery expects typed, destructured `$props()` tied to an exported module props type; supported composition includes local/imported types, unions/intersections, snippets, explicit-prop projections, and supported native `Omit` surfaces. Mapped/conditional types, non-literal projection keys, and `Pick` over native attribute universes are unsupported. The [source model](../scripts/storybook-checks/source-model.mjs), [static resolver](../scripts/storybook-checks/static-value.mjs), and their adjacent tests define the supported syntax. Add valid, invalid, and unsupported fixtures when extending it.
 

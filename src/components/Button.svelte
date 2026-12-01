@@ -442,6 +442,23 @@
     inline-size: 80px;
   }
 
+  /* Label buttons grow with their text while staying inside the parent rail. */
+  .button--shape-label {
+    max-inline-size: 100%;
+    min-block-size: var(--button-block-size);
+    block-size: auto;
+  }
+
+  .button--shape-label .button__surface {
+    min-inline-size: 0;
+    min-block-size: var(--button-block-size);
+    block-size: auto;
+  }
+
+  .button--shape-label .button__content {
+    min-inline-size: 0;
+  }
+
   .button:disabled,
   .button.is-disabled {
     cursor: not-allowed;
@@ -864,7 +881,9 @@
      ========================================== */
 
   .button__label {
-    white-space: nowrap;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
   }
 
   .button__icon {
