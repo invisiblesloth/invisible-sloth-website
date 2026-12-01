@@ -70,6 +70,12 @@ const ROUTES = [
     structuredData: 'tracer',
   },
   {
+    path: '/tracer/release-notes/',
+    output: 'dist/tracer/release-notes/index.html',
+    title: 'Tracer Release Notes | Invisible Sloth',
+    description: 'Release history for Tracer, the personal time tracker for iPhone.',
+  },
+  {
     path: '/privacy/',
     output: 'dist/privacy/index.html',
     title: 'Invisible Sloth Website Privacy Policy',

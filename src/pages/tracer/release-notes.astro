@@ -1,0 +1,74 @@
+---
+import Container from "../../components/Container.astro";
+import Heading from "../../components/Heading.svelte";
+import PageHeader from "../../components/PageHeader.svelte";
+import RichTextBlock from "../../components/RichTextBlock.svelte";
+import SiteChrome from "../../layouts/SiteChrome.astro";
+---
+
+<SiteChrome
+  title="Tracer Release Notes | Invisible Sloth"
+  description="Release history for Tracer, the personal time tracker for iPhone."
+>
+  <main class="site-main section release-notes">
+    <PageHeader title="Tracer Release Notes" />
+
+    <Container size="sm" class="release-notes__content">
+      <section class="release-notes__entry" aria-labelledby="1-1-0">
+        <header>
+          <Heading level="h2" visualLevel="h4" id="1-1-0" text="Tracer 1.1.0" />
+          <p class="release-notes__metadata text-body-small">
+            <time datetime="2026-11-25">November 25, 2026</time><br />
+            Requires iOS 18 or later
+          </p>
+        </header>
+        <RichTextBlock>
+          <p>Tracer’s first public release for iPhone launched on the U.S. App Store.</p>
+          <ul>
+            <li>
+              Track one activity at a time. Tap <strong>Stop and Save</strong> when you’re done,
+              or use <strong>Save and Start Next</strong> to switch activities in one step.
+            </li>
+            <li>
+              Review your history in <strong>Log</strong>, add missed time, and edit entries or add notes.
+            </li>
+            <li>
+              See where your time goes with Day and Week charts and totals by activity in <strong>Reports</strong>.
+            </li>
+            <li>
+              Create up to three active activities for free, give them colors and notes, and
+              archive them without losing their history.
+            </li>
+            <li>Export a JSON backup to restore your records or move them to another iPhone.</li>
+            <li>
+              <strong>Tracer Plus</strong>, an optional one-time purchase, lets you keep as many
+              activities active as you need and export your entries as a CSV file.
+            </li>
+          </ul>
+        </RichTextBlock>
+      </section>
+    </Container>
+  </main>
+</SiteChrome>
+
+<style>
+  .release-notes {
+    padding-block-end: var(--space-section-block-lg);
+  }
+
+  .release-notes__entry {
+    display: grid;
+    gap: var(--space-gutter);
+  }
+
+  .release-notes__metadata {
+    margin: var(--space-200) 0 0;
+    color: var(--color-on-background-dim);
+  }
+
+  @media (min-width: 1176px) {
+    .release-notes :global(.release-notes__content) {
+      padding-inline: 0;
+    }
+  }
+</style>

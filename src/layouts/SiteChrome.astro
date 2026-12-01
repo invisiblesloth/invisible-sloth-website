@@ -151,7 +151,7 @@ const inferredActiveHref = inferActiveHref(normalizedPathname);
 const isTracerPage = inferredActiveHref === TRACER_NAVIGATION_HREF;
 const headerLogoVariant = isTracerPage ? "tracer" : "technical";
 const trailingLink = isTracerPage && normalizedPathname !== TRACER_NAVIGATION_HREF
-  ? { href: `${TRACER_NAVIGATION_HREF}/`, label: "Back to Tracer" }
+  ? { href: `${TRACER_NAVIGATION_HREF}/`, label: "About Tracer" }
   : undefined;
 const resolvedActiveHref =
   activeHref === undefined
